@@ -1,3 +1,4 @@
+```kusto
 SecurityEvent
 | where EventID == 4625
 | summarize FailedAttempts = count(),
@@ -6,3 +7,4 @@ SecurityEvent
     by Computer, IpAddress, LogonType
 | where FailedAttempts >= 5
 | extend TimeGenerated = LastAttempt
+```
